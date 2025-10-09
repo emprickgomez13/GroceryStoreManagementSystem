@@ -285,7 +285,7 @@ public class Main extends javax.swing.JFrame {
 
             },
             new String [] {
-                "PRODUCT ID", "NAME", "QUANTITY", "PRICE", "CATERGORY"
+                "PRODUCT ID", "NAME PRODUCTS", "QUANTITY", "PRICE", "CATERGORY"
             }
         ));
         jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
