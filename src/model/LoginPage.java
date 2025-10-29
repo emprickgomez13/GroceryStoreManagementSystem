@@ -22,6 +22,10 @@ public class LoginPage extends javax.swing.JFrame {
     
     public LoginPage() {
         initComponents();
+        
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/green4.png")));
+        
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/cart.png")));
 
     }
 

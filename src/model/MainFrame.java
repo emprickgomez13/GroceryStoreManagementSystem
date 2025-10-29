@@ -22,7 +22,17 @@ public class MainFrame extends javax.swing.JFrame {
     public MainFrame() {
         initComponents();
         
-        
+    btnAdd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/add.png")));
+    btnUpdate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/update.png")));
+    btnDelete.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/delete.png")));
+    btnClear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/clear.png")));
+
+    // Set background
+    jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/green6.png")));
+    jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/green2.png")));
+
+    // Set label with icon (e.g., logo)
+    jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/list.png")));
         
         
     }
@@ -67,7 +77,7 @@ public class MainFrame extends javax.swing.JFrame {
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(51, 102, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "New Products", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe Print", 1, 14))); // NOI18N
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "New Products", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe Print", 1, 18))); // NOI18N
         jPanel1.setOpaque(false);
 
         jLabel2.setBackground(new java.awt.Color(255, 255, 255));
@@ -289,7 +299,7 @@ public class MainFrame extends javax.swing.JFrame {
 
             },
             new String [] {
-                "PRODUCT ID", "NAME PRODUCTS", "QUANTITY", "PRICE", "CATERGORY"
+                "Product ID", "Name Product", "Quantity", "Price", "Category"
             }
         ));
         jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -409,22 +419,54 @@ public class MainFrame extends javax.swing.JFrame {
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
         DefaultTableModel model = (DefaultTableModel)jTable1.getModel();
-        if (txtID.getText().equals("")||cbCategory.getSelectedItem().equals("")||txtName.getText().equals("")||txtqty.getText().equals("")||txtp.getText().equals("")){
-            JOptionPane.showMessageDialog(this, "Please Enter All Data..!");
-        }else{
-            String data[] = {txtID.getText(),txtName.getText(),txtqty.getText(),txtp.getText(),cbCategory.getSelectedItem().toString()};
+        String id = txtID.getText().trim();
+    String name = txtName.getText().trim();
+    String qty = txtqty.getText().trim();
+    String price = txtp.getText().trim();
+    String category = cbCategory.getSelectedItem().toString();
 
-            model.addRow(data);
+    // ✅ Check if Product ID or Name is empty
+    if (id.isEmpty() || name.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please fill in both Product ID and Name.");
+        return;
+    }
 
-            JOptionPane.showMessageDialog(this, "Add Data Successfully..!");
+    // ✅ Check for duplicates
+    boolean duplicate = false;
+    for (int i = 0; i < model.getRowCount(); i++) {
+        String existingId = model.getValueAt(i, 0).toString(); // Column 0 = Product ID
+        String existingName = model.getValueAt(i, 1).toString();
+        String existingQty = model.getValueAt(i, 2).toString();
+        String existingP = model.getValueAt(i, 3).toString();
+        String existingCategory = model.getValueAt(i, 4).toString();// Column 1 = Name Product
+
+        if (existingId.equalsIgnoreCase(id) || existingName.equalsIgnoreCase(name) || existingQty.equalsIgnoreCase(qty) || existingP.equalsIgnoreCase(price) || existingCategory.equalsIgnoreCase(category)) {
+            duplicate = true;
+            break;
+        }
+    }
+
+    if (duplicate) {
+        JOptionPane.showMessageDialog(this, "Duplicate Product ID or Name not allowed!");
+    } else {
+        // ✅ Add new row if no duplicate
+        model.addRow(new Object[]{id, name, qty, price, category});
+        JOptionPane.showMessageDialog(this, "Add Data Successfully..!");
             txtID.setText("");
             txtName.setText("");
             txtqty.setText("");
             txtp.setText("");
             cbCategory.setSelectedItem("");
+        
+        
+        
+    }
+       
             
-            
-        }
+
+
+    
+        
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnAddMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAddMouseClicked
@@ -574,4 +616,16 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JTextField txtp;
     private javax.swing.JTextField txtqty;
     // End of variables declaration//GEN-END:variables
+
+    private void setButtonIcons() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void setBackgroundImage() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void setLabelIcon() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }
