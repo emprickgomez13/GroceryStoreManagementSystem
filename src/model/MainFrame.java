@@ -447,7 +447,7 @@ public class MainFrame extends javax.swing.JFrame {
     }
 
     if (duplicate) {
-        JOptionPane.showMessageDialog(this, "Duplicate Product ID or Name not allowed!");
+        JOptionPane.showMessageDialog(this, "Duplicate Product ID or Product Name not allowed!");
     } else {
         // ✅ Add new row if no duplicate
         model.addRow(new Object[]{id, name, qty, price, category});
