@@ -368,7 +368,7 @@ public class MainFrame extends javax.swing.JFrame {
         txtName.setText("");
         txtqty.setText("");
         txtp.setText("");
-        cbCategory.setSelectedItem("");
+        cbCategory.setSelectedIndex(0);
     }//GEN-LAST:event_btnClearMouseClicked
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
@@ -460,7 +460,7 @@ public class MainFrame extends javax.swing.JFrame {
             txtName.setText("");
             txtqty.setText("");
             txtp.setText("");
-            cbCategory.setSelectedItem("");
+            cbCategory.setSelectedIndex(0);
         
         
         
@@ -537,7 +537,7 @@ public class MainFrame extends javax.swing.JFrame {
         DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
         TableRowSorter<DefaultTableModel> Model = new TableRowSorter<>(model);
         jTable1.setRowSorter(Model);
-        Model.setRowFilter(RowFilter.regexFilter(jTextField1.getText()));
+        Model.setRowFilter(RowFilter.regexFilter("(?i)"+jTextField1.getText()));
     }//GEN-LAST:event_jTextField1KeyReleased
 
     private void jLabel10AncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_jLabel10AncestorAdded
