@@ -444,7 +444,7 @@ public class MainFrame extends javax.swing.JFrame {
         String existingP = model.getValueAt(i, 3).toString();
         String existingCategory = model.getValueAt(i, 4).toString();// Column 1 = Name Product
 
-        if (existingId.equalsIgnoreCase(id) || existingName.equalsIgnoreCase(name) || existingQty.equalsIgnoreCase(qty) || existingP.equalsIgnoreCase(price) || existingCategory.equalsIgnoreCase(category)) {
+        if (existingId.equalsIgnoreCase(id) || existingName.equalsIgnoreCase(name) || existingCategory.equalsIgnoreCase(category)) {
             duplicate = true;
             break;
         }
