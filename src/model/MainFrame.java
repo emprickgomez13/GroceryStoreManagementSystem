@@ -21,21 +21,25 @@ public class MainFrame extends javax.swing.JFrame {
      */
     public MainFrame() {
         initComponents();
-        
+        setButtonIcons();
+    setBackgroundImage();
+    setLabelIcon();
+    }
+    private void setButtonIcons() {
     btnAdd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/add.png")));
     btnUpdate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/update.png")));
     btnDelete.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/delete.png")));
     btnClear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/clear.png")));
-
-    // Set background
+    }
+    private void setBackgroundImage() {
     jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/green6.png")));
     jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/green2.png")));
-
-    // Set label with icon (e.g., logo)
-    jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/list.png")));
-        
-        
     }
+    private void setLabelIcon() {// Set label with icon (e.g., logo)
+    jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/list.png")));
+    }   
+        
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -419,7 +423,7 @@ public class MainFrame extends javax.swing.JFrame {
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
         DefaultTableModel model = (DefaultTableModel)jTable1.getModel();
-        String id = txtID.getText().trim();
+    String id = txtID.getText().trim();
     String name = txtName.getText().trim();
     String qty = txtqty.getText().trim();
     String price = txtp.getText().trim();
@@ -460,13 +464,7 @@ public class MainFrame extends javax.swing.JFrame {
         
         
         
-    }
-       
-            
-
-
-    
-        
+    }   
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnAddMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAddMouseClicked
@@ -616,16 +614,4 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JTextField txtp;
     private javax.swing.JTextField txtqty;
     // End of variables declaration//GEN-END:variables
-
-    private void setButtonIcons() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    private void setBackgroundImage() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    private void setLabelIcon() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
 }

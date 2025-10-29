@@ -22,9 +22,14 @@ public class LoginPage extends javax.swing.JFrame {
     
     public LoginPage() {
         initComponents();
-        
+        setLabelIcon();
+        setBackgroundImage();
+    }
+
+        private void setBackgroundImage() {
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/green4.png")));
-        
+    }
+        private void setLabelIcon() {
         jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/cart.png")));
 
     }
@@ -248,4 +253,5 @@ public class LoginPage extends javax.swing.JFrame {
     private javax.swing.JPasswordField jpassword;
     private javax.swing.JTextField jtuser;
     // End of variables declaration//GEN-END:variables
+
 }
